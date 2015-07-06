@@ -14,7 +14,9 @@ The Least Privileged User sets the following privileges:
 
 ## WMI namespace security(Enable, Method Execute, Read Security, Remote Access)
 Added by invoking the SetSecurityDescriptor method
+
 See http://blogs.msdn.com/b/spatdsg/archive/2007/11/21/set-wmi-namespace-security-via-gpo-script.aspx for information on using GetSD to backup the Security Descriptor for each namespace
+
 Permission is set on the following namespaces:
 * "Root"
 * "Root/CIMv2"
@@ -23,11 +25,13 @@ Permission is set on the following namespaces:
 * "Root/RSOP/Computer"
 * "Root/WMI"
 * "Root/CIMv2/Security/MicrosoftTpm"
+
 ## Winrm access
-* Access is given by through "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service\rootSDDL"
-* To backup the sddl you could do something like the following:
-* $sddlkey = "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service"
-* $rootsddlkey = get-itemproperty $sddlkey -Name “rootSDDL”
+Access is given by through "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service\rootSDDL"
+To backup the sddl you could do something like the following:
+    $sddlkey = "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service"
+    $rootsddlkey = get-itemproperty $sddlkey -Name “rootSDDL”
+
 ## ReadPermissions, ReadKey, EnumerateSubKeys, QueryValues rights to the following registry keys
 * To backup registry security you could do something like the following:
 * for each registry key $regkey:
