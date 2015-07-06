@@ -13,8 +13,9 @@ The Least Privileged User sets the following privileges:
 * Service permissions
 
 ## WMI namespace security(Enable, Method Execute, Read Security, Remote Access)
-* Added by invoking the SetSecurityDescriptor method
-* See http://blogs.msdn.com/b/spatdsg/archive/2007/11/21/set-wmi-namespace-security-via-gpo-script.aspx for information on using GetSD to backup the Security Descriptor for each namespace
+Added by invoking the SetSecurityDescriptor method
+See http://blogs.msdn.com/b/spatdsg/archive/2007/11/21/set-wmi-namespace-security-via-gpo-script.aspx for information on using GetSD to backup the Security Descriptor for each namespace
+Permission is set on the following namespaces:
 * "Root"
 * "Root/CIMv2"
 * "Root/DEFAULT"
