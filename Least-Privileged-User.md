@@ -57,7 +57,7 @@ To backup for each registry property, you could do something like the following:
     $objRegProperty = Get-ItemProperty $regkey -Name $property
     $sddl = [string]($objSDHelper.BinarySDToSDDL($objRegProperty.$property)).SDDL
 
-### Set in the registry values
+Set in the registry values
 * “HKLM:\software\microsoft\ole\MachineAccessRestriction”
 * “HKLM:\software\microsoft\ole\MachineLaunchRestriction”
 * If the value exists, “Remote Access” is set in “HKLM:\software\microsoft\ole\DefaultAccessPermission”
