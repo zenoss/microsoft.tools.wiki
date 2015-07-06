@@ -2,7 +2,7 @@
 
 Do not delete user without backing out changes made by the LPU script.
 
-The Least Privileged User sets the following privileges:
+The Least Privileged User requires the following privileges:
 
 * WMI namespace security(Enable, Method Execute, Read Security, Remote Access)
 * Winrm access
@@ -57,7 +57,7 @@ To backup for each registry property, you could do something like the following:
     $objRegProperty = Get-ItemProperty $regkey -Name $property
     $sddl = [string]($objSDHelper.BinarySDToSDDL($objRegProperty.$property)).SDDL
 
-Set in the registry values
+The permissions are set in the registry values:
 * “HKLM:\software\microsoft\ole\MachineAccessRestriction”
 * “HKLM:\software\microsoft\ole\MachineLaunchRestriction”
 * If the value exists, “Remote Access” is set in “HKLM:\software\microsoft\ole\DefaultAccessPermission”
