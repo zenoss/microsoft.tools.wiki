@@ -28,32 +28,42 @@ Permission is set on the following namespaces:
 
 ## Winrm access
 Access is given by through "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service\rootSDDL"
+
 To backup the sddl you could do something like the following:
 
     $sddlkey = "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service"
     $rootsddlkey = get-itemproperty $sddlkey -Name “rootSDDL”
 
-## ReadPermissions, ReadKey, EnumerateSubKeys, QueryValues rights to the following registry keys
-* To backup registry security you could do something like the following:
-* for each registry key $regkey:
-* $regacl = (get-item $regkey).getaccesscontrol("Access")
-* $regsddl = $regacl.sddl
+## ReadPermissions, ReadKey, EnumerateSubKeys, QueryValues rights to specific registry keys
+
+To backup registry security you could do something like the following for each registry key
+
+    $regacl = (get-item $regkey).getaccesscontrol("Access")
+    $regsddl = $regacl.sddl
+
+We need access to the following registry keys:
 * "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib",
 * "HKLM:\system\currentcontrolset\control\securepipeservers\winreg",
 * "HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4D36E972-E325-11CE-BFC1-08002bE10318}",
 * "HKLM:\SYSTEM\CurrentControlSet\Services\Blfp\Parameters\Adapters",
 * "HKLM:\Software\Wow6432Node\Microsoft\Microsoft SQL Server",
 * "HKLM:\Software\Microsoft\Microsoft SQL Server"
+
 ## “List Contents” and “Read all Properties” permissions in the Machine Access and Launch Restrictions of DCOM.
+
 To backup for each registry property, you could do something like the following:
-$objSDHelper = New-Object System.Management.ManagementClass Win32_SecurityDescriptorHelper
-$objRegProperty = Get-ItemProperty $regkey -Name $property
-$sddl = [string]($objSDHelper.BinarySDToSDDL($objRegProperty.$property)).SDDL
+
+    $objSDHelper = New-Object System.Management.ManagementClass Win32_SecurityDescriptorHelper
+    $objRegProperty = Get-ItemProperty $regkey -Name $property
+    $sddl = [string]($objSDHelper.BinarySDToSDDL($objRegProperty.$property)).SDDL
+
 ### Set in the registry values
 * “HKLM:\software\microsoft\ole\MachineAccessRestriction”
 * “HKLM:\software\microsoft\ole\MachineLaunchRestriction”
 * If the value exists, “Remote Access” is set in “HKLM:\software\microsoft\ole\DefaultAccessPermission”
+
 ## Membership in the following groups
+
 To remove users from a group, you could simply use a GPO.
 * "Performance Monitor Users",
 * "Performance Log Users", 
@@ -62,19 +72,24 @@ To remove users from a group, you could simply use a GPO.
 * "WinRMRemoteWMIUsers__"
 
 ## “Read Folder” access to "C:\Windows\system32\inetsrv\config" if it exists
-To backup the sddl:
-$folderfileacl = (get-item $folderfile).getaccesscontrol("Access")
-$sddl = $folderfileacl.sddl
+
+To backup the sddl
+
+    $folderfileacl = (get-item $folderfile).getaccesscontrol("Access")
+    $sddl = $folderfileacl.sddl
 
 ## Service permissions
-To backup a service sddl you could do something like the following:
-$servicesddl = [string](CMD /C "sc sdshow `"$service`"")
-Run this for each service.
-SERVICE_QUERY_CONFIG
-SERVICE_QUERY_STATUS 
-SERVICE_INTERROGATE 
-READ_CONTROL
-SERVICE_START
+
+To backup a service sddl you could do something like the following on each service:
+
+    $servicesddl = [string](CMD /C "sc sdshow `"$service`"")
+
+We assign the following permissions:
+* SERVICE_QUERY_CONFIG
+* SERVICE_QUERY_STATUS 
+* SERVICE_INTERROGATE 
+* READ_CONTROL
+* SERVICE_START
 
 
 Before running the LPU script, backup your settings.
