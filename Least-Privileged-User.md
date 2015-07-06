@@ -29,6 +29,7 @@ Permission is set on the following namespaces:
 ## Winrm access
 Access is given by through "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service\rootSDDL"
 To backup the sddl you could do something like the following:
+
     $sddlkey = "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\WSMAN\Service"
     $rootsddlkey = get-itemproperty $sddlkey -Name “rootSDDL”
 
